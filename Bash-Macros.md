@@ -1,0 +1,23 @@
+#----
+killGrep() {
+if [ "$#" -ne 1 ]; then
+  echo "Usage: killGrep <keyword to grep>";
+  return;
+fi
+ps -aux | grep $1 | awk '{print $2}' | xargs kill -9  
+}
+
+#----
+alias sstart='$SPARK_HOME/sbin/start-all.sh'
+alias sstop='$SPARK_HOME/sbin/stop-all.sh'
+
+alias kstart='zookeeper-server-start.sh -daemon $KAFKA_HOME/config/zookeeper.properties; sleep 5; kafka-server-start.sh -daemon $KAFKA_HOME/config/server.properties'
+alias kstop='kafka-server-stop.sh; sleep 5; zookeeper-server-stop.sh;'
+alias kproduce='kafka-console-producer.sh --broker-list localhost:9092 --topic ' $1
+alias kconsume='kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic ' $1 $2
+alias kcreatetopic='kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic ' $1
+alias kdeletetopic='kafka-topics.sh --delete --zookeeper localhost:2181 --topic ' $1
+alias ktopics='kafka-topics.sh --list --zookeeper localhost:2181'
+
+alias hstart='start-dfs.sh; start-yarn.sh'
+alias hstop='stop-yarn.sh; stop-dfs.sh'
