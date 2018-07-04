@@ -1,6 +1,6 @@
 
 ***
-
+> Kill any process
 ```
 killGrep() {
 if [ "$#" -ne 1 ]; then
@@ -13,6 +13,7 @@ ps -aux | grep  | awk '{print }' | xargs kill -9
 
 ***
 
+> Aliases for quick start kafka, hadoop and spark
 ```
 alias sstart='$SPARK_HOME/sbin/start-all.sh'
 alias sstop='$SPARK_HOME/sbin/stop-all.sh'
@@ -31,6 +32,7 @@ alias hstop='stop-yarn.sh; stop-dfs.sh'
 
 ***
 
+> Git bash prompt enhancement
 ```
 function parse_git_dirty {
   [[ $(git status 2> /dev/null | tail -n1) != "nothing to commit, working tree clean" ]] && echo "*"
